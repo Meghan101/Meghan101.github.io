@@ -2,335 +2,191 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Meghan Dhamecha · Portfolio</title>
-  <meta name="description" content="Meghan Dhamecha — Electronics & Communication Engineering student building embedded hardware and wearables, with a head for business strategy.">
+  <meta name="description" content="Meghan Dhamecha, Electronics and Communication Engineering student building wearables, PCBs and embedded hardware.">
   <meta property="og:title" content="Meghan Dhamecha · Portfolio">
-  <meta property="og:description" content="Embedded systems, wearables and PCB design — plus business strategy.">
-  <meta name="theme-color" content="#0c1712">
+  <meta property="og:description" content="Wearables, PCBs and embedded hardware, plus a head for business.">
+  <meta name="theme-color" content="#ff4a1c">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400..700&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
-  </script>
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <canvas id="matter" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
 
-  <header class="nav" id="top">
-    <div class="wrap nav-inner">
-      <a href="#top" class="logo" aria-label="Meghan Dhamecha, home">
-        <span class="logo-chip">MD</span>
-      </a>
-      <nav class="nav-links" id="nav-links" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#highlights">Highlights</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="icon-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
-          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
-        <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
+  <header class="bar">
+    <a class="me" href="#top">Meghan Dhamecha</a>
+    <nav id="nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#ryze">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#cornell">Beyond</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="motion" type="button" aria-label="Pause motion"><b>Pause</b> <span>motion</span></button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="mono eyebrow"><span class="led"></span> Final-year B.Tech · ECE · Ahmedabad, India</p>
-          <h1>Meghan<br>Dhamecha</h1>
-          <p class="lede">I build small, useful hardware: wearable rings, health bands and the PCBs inside them. I also enjoy the business side: turning a broad problem into a clear recommendation.</p>
-          <div class="cta">
-            <a class="btn btn-primary" href="#projects">See my projects</a>
-            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    <section id="top" data-scene="chip" class="hero">
+      <div class="stage"></div>
+      <div class="panel">
+        <h1 aria-label="Meghan Dhamecha"><span class="flex-line" aria-hidden="true">Meghan</span><span class="flex-line" aria-hidden="true">Dhamecha</span></h1>
+        <div class="under">
+          <p class="lede">I build small, useful hardware: wearable rings, health bands and the PCBs inside them.</p>
+          <p>Final-year B.Tech student in Electronics and Communication Engineering, from Ahmedabad, India.</p>
+          <p class="row"><a class="btn" href="#ryze">See the projects</a><a class="btn line" href="#contact">Get in touch</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" data-scene="device">
+      <div class="panel">
+        <h2>From a bare chip to something you can wear</h2>
+        <p class="lede">I pick the microcontroller, design the PCB in KiCad, model the body in Autodesk Fusion and write the code that ties it together.</p>
+        <p>I study at Birla Vishvakarma Mahavidyalaya Engineering College. I also enjoy connecting technical skills with business thinking, which has taken me to the semi-finals of a Cornell case competition and to a summer program in Russia as a delegate from India.</p>
+      </div>
+      <div class="stage"></div>
+    </section>
+
+    <section id="ryze" data-scene="band">
+      <div class="panel">
+        <h2>Ryze</h2>
+        <p class="lede">A health wristband with no screen. I'm building it now.</p>
+        <p>It runs on a Seeed XIAO nRF52840, tracks heart rate, SpO2, body temperature and motion, and sends the data to a phone over Bluetooth.</p>
+        <p>I'm also making its Flutter app for Android and iOS, which shows the band's health data and tracks running, cycling and walking with the phone's GPS. The custom PCB is designed in KiCad, with a 3D-printable body.</p>
+        <div class="try">
+          <button class="btn" id="pulse" type="button">Tap along with your pulse</button>
+          <output id="bpm" aria-live="polite">Find your pulse and tap on each beat. The band will match it.</output>
+        </div>
+      </div>
+      <div class="stage"></div>
+    </section>
+
+    <section id="aura" data-scene="ring">
+      <div class="panel">
+        <h2>AURA</h2>
+        <p class="lede">An NFC ring that shares your contact details with a tap.</p>
+        <p>Made for business meetings and networking events. Inside is an ATtiny85 microcontroller talking over I2C to an NXP NT3H2211W0FT1 NFC chip.</p>
+        <p>I programmed the link between the two chips, designed the custom PCB in KiCad and modelled the ring body in Autodesk Fusion.</p>
+        <div class="try">
+          <button class="btn" id="tap" type="button" aria-expanded="false" aria-controls="card">Tap the ring</button>
+          <div id="card" hidden>
+            <strong>Meghan Dhamecha</strong>
+            <span>Electronics and Communication Engineering</span>
+            <a href="mailto:meghandhamecha101@gmail.com">meghandhamecha101@gmail.com</a>
+            <a href="https://www.linkedin.com/in/meghandhamecha/" target="_blank" rel="noopener">linkedin.com/in/meghandhamecha</a>
           </div>
-          <ul class="hero-tags mono">
-            <li>Embedded C/C++</li><li>PCB · KiCad</li><li>Wearables</li><li>Fusion 3D</li>
-          </ul>
-        </div>
-
-        <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 400 400" class="board">
-            <defs>
-              <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
-                <circle cx="10" cy="10" r="1" class="dot"/>
-              </pattern>
-            </defs>
-            <rect x="10" y="10" width="380" height="380" rx="28" class="board-bg"/>
-            <rect x="10" y="10" width="380" height="380" rx="28" fill="url(#dots)"/>
-            <!-- traces -->
-            <g class="traces">
-              <path d="M200 150 V90 H120 V40"/>
-              <path d="M230 150 V110 H300 V40"/>
-              <path d="M250 180 H320 V140 H370"/>
-              <path d="M250 220 H330 V300 H370"/>
-              <path d="M230 250 V310 H280 V360"/>
-              <path d="M170 250 V320 H90 V360"/>
-              <path d="M150 220 H80 V260 H30"/>
-              <path d="M150 180 H60 V110 H30"/>
-            </g>
-            <!-- pads -->
-            <g class="pads">
-              <circle cx="120" cy="40" r="7"/><circle cx="300" cy="40" r="7"/>
-              <circle cx="370" cy="140" r="7"/><circle cx="370" cy="300" r="7"/>
-              <circle cx="280" cy="360" r="7"/><circle cx="90" cy="360" r="7"/>
-              <circle cx="30" cy="260" r="7"/><circle cx="30" cy="110" r="7"/>
-            </g>
-            <!-- chip -->
-            <g class="chip">
-              <rect x="150" y="150" width="100" height="100" rx="10"/>
-              <g class="pins">
-                <rect x="140" y="170" width="10" height="6"/><rect x="140" y="197" width="10" height="6"/><rect x="140" y="224" width="10" height="6"/>
-                <rect x="250" y="170" width="10" height="6"/><rect x="250" y="197" width="10" height="6"/><rect x="250" y="224" width="10" height="6"/>
-                <rect x="170" y="140" width="6" height="10"/><rect x="197" y="140" width="6" height="10"/><rect x="224" y="140" width="6" height="10"/>
-                <rect x="170" y="250" width="6" height="10"/><rect x="197" y="250" width="6" height="10"/><rect x="224" y="250" width="6" height="10"/>
-              </g>
-              <circle cx="166" cy="166" r="4" class="pin1"/>
-              <text x="200" y="206" text-anchor="middle" class="chip-label">MD</text>
-            </g>
-          </svg>
         </div>
       </div>
+      <div class="stage"></div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <span class="mono num">01</span>
-          <h2>About</h2>
-        </header>
-        <div class="about-grid">
-          <div class="about-text reveal">
-            <p>I'm a final-year <strong>Electronics and Communication Engineering</strong> student at Birla Vishvakarma Mahavidyalaya Engineering College. Most of my time goes into embedded hardware: picking the microcontroller, designing the PCB in KiCad, modelling the enclosure in Fusion and writing the firmware that ties it together.</p>
-            <p>I like connecting that technical work with business thinking. I was a <strong>Semi-Finalist at the Cornell EMC² Corning Case Competition</strong>, and I represented India at an Economics &amp; Management summer program at <strong>Ural Federal University, Russia</strong>.</p>
-          </div>
-          <dl class="stats reveal">
-            <div><dt class="mono">Projects built</dt><dd>4</dd></div>
-            <div><dt class="mono">Case competition</dt><dd>Top 13 · Asia</dd></div>
-            <div><dt class="mono">Graduating</dt><dd>2027</dd></div>
-            <div><dt class="mono">Based in</dt><dd>Ahmedabad</dd></div>
-          </dl>
+    <section id="ipl" data-scene="cricket">
+      <div class="panel">
+        <h2>IPL Management System</h2>
+        <p class="lede">One league, four kinds of users, each with their own access.</p>
+        <p>Players, team managers, IPL management and common users each get role-based access. Anyone can search and browse players and teams. Team managers update their own team, while IPL management controls the teams and players in the league.</p>
+        <p>Built end to end with teammates during a two-week internship, using MongoDB, Express.js, React and Node.js.</p>
+      </div>
+      <div class="stage"></div>
+    </section>
+
+    <section id="calc" data-scene="calc">
+      <div class="panel">
+        <h2>Calculator</h2>
+        <p class="lede">An Arduino Uno, a 4x4 matrix keypad and a 16x2 I2C LCD.</p>
+        <p>I wrote the code that reads each key press, works out the result and shows it on the display. Try this browser version: the beads spell out your answer.</p>
+        <div class="unit">
+          <div class="lcd" role="status" aria-live="polite"><span id="l1">Arduino Uno</span><span id="l2">Press a key</span></div>
+          <div class="keys" id="keys"></div>
         </div>
       </div>
+      <div class="stage"></div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <span class="mono num">02</span>
-          <h2>Projects</h2>
-        </header>
-
-        <div class="projects">
-          <article class="project featured reveal">
-            <div class="project-top">
-              <span class="badge badge-live mono"><span class="led"></span> In progress</span>
-              <span class="mono kicker">Wearable · BLE · Flutter</span>
-            </div>
-            <h3>Ryze: Smart Screenless Wristband</h3>
-            <p>A screenless health band built on a Seeed XIAO nRF52840. It tracks heart rate, SpO2, body temperature and motion, and streams the data to a phone over Bluetooth.</p>
-            <ul class="points">
-              <li>Companion <strong>Flutter</strong> app for Android and iOS that shows the band's health data and tracks running, cycling and walking with the phone's GPS.</li>
-              <li>Custom PCB designed in <strong>KiCad</strong> and a 3D-printable body for the band.</li>
-            </ul>
-            <ul class="chips mono"><li>nRF52840</li><li>Bluetooth LE</li><li>Flutter</li><li>KiCad</li><li>Fusion</li></ul>
-          </article>
-
-          <article class="project featured reveal">
-            <div class="project-top">
-              <span class="badge mono">Built</span>
-              <span class="mono kicker">Wearable · NFC · I2C</span>
-            </div>
-            <h3>AURA: NFC Wearable Ring</h3>
-            <p>A wearable NFC ring for contactless contact sharing at business meetings and networking events, using an ATtiny85 microcontroller and an NXP NT3H2211W0FT1 NFC chip.</p>
-            <ul class="points">
-              <li>Connected the microcontroller to the NFC chip over <strong>I2C</strong> and wrote the firmware to talk to it.</li>
-              <li>Designed a custom PCB in <strong>KiCad</strong> and the 3D ring body in <strong>Autodesk Fusion</strong>.</li>
-            </ul>
-            <ul class="chips mono"><li>ATtiny85</li><li>NXP NTAG</li><li>I2C</li><li>KiCad</li><li>Fusion</li></ul>
-          </article>
-
-          <article class="project reveal">
-            <div class="project-top">
-              <span class="badge mono">Internship</span>
-              <span class="mono kicker">Full stack · MERN</span>
-            </div>
-            <h3>IPL Management System</h3>
-            <p>A web app with role-based access for four kinds of users: players, team managers, IPL management and the public. Search and browse pages for players and teams, plus separate admin sections for managers and the league.</p>
-            <ul class="chips mono"><li>MongoDB</li><li>Express</li><li>React</li><li>Node.js</li></ul>
-          </article>
-
-          <article class="project reveal">
-            <div class="project-top">
-              <span class="badge mono">Built</span>
-              <span class="mono kicker">Arduino · Embedded C</span>
-            </div>
-            <h3>Arduino Calculator</h3>
-            <p>A working four-function calculator on an Arduino Uno with a 4×4 matrix keypad and a 16×2 I2C LCD. I wrote the code to scan key presses, compute the result and drive the display.</p>
-            <ul class="chips mono"><li>Arduino Uno</li><li>Keypad matrix</li><li>I2C LCD</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <span class="mono num">03</span>
-          <h2>Experience</h2>
-        </header>
-
-        <ol class="timeline">
-          <li class="reveal">
-            <span class="mono when">May – Jun 2025</span>
-            <div>
-              <h3>Summer Intern, Full Stack Development</h3>
-              <p class="org">Computer Engineering Department, BVM Engineering College</p>
-              <p>Two-week internship on the MERN stack covering the full web development cycle. Built the IPL Management System end to end with teammates: React for the interface, Node.js and Express for the server, MongoDB for data.</p>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="mono when">2023 – 2024</span>
-            <div>
-              <h3>Marketing &amp; Publicity Team Member</h3>
-              <p class="org">The Space Association, BVM Student Chapter</p>
-              <p>Promotion and outreach for TSMUN 2023, Anantam 2024 and the CubeSats initiative.</p>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="mono when">Aug – Oct 2023</span>
-            <div>
-              <h3>Outreach Intern</h3>
-              <p class="org">MN8 Agency Pvt. Ltd. (formerly Emanate Agency)</p>
-              <p>Created and ran outreach strategies to reach potential clients and partners, improving the agency's visibility. Sharpened communication and negotiation skills by tailoring the pitch to different audiences.</p>
-            </div>
-          </li>
+    <section id="experience" data-scene="cubesat">
+      <div class="panel">
+        <h2>Experience</h2>
+        <ol class="jobs">
+          <li><time>May to Jun 2025</time><h3>Summer Intern, Full Stack Development</h3><p class="at">Computer Engineering Department, BVM Engineering College</p><p>Two weeks on the MERN stack, covering the complete web development cycle and ending in the IPL Management System.</p></li>
+          <li><time>2023 to 2024</time><h3>Marketing and Publicity Team Member</h3><p class="at">The Space Association, BVM Student Chapter</p><p>Marketing and outreach for TSMUN 2023, Anantam 2024 and the CubeSats initiative.</p></li>
+          <li><time>Aug to Oct 2023</time><h3>Outreach Intern</h3><p class="at">MN8 Agency Private Limited, formerly Emanate Agency</p><p>Created and ran outreach to potential clients and partners, adapting the pitch to each audience and sharpening my negotiation skills.</p></li>
         </ol>
       </div>
+      <div class="stage"></div>
     </section>
 
-    <!-- HIGHLIGHTS -->
-    <section id="highlights" class="section">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <span class="mono num">04</span>
-          <h2>Beyond engineering</h2>
-        </header>
+    <section id="cornell" data-scene="thirteen">
+      <div class="panel">
+        <h2>Top 13 for the Asia Semi-Finals</h2>
+        <p class="lede">Cornell EMC² Corning Case Competition, Sept to Oct 2026, with my team, The Strategy Room.</p>
+        <p>The case: how could Mphasis, an Indian IT services firm with a strong AI engine but heavy reliance on banking and insurance, become a scaled AI player?</p>
+        <p>We proposed taking its AI into Manufacturing and Health &amp; Life Sciences and building solutions together with clients. We designed AI agents for both, from predicting machine maintenance on the factory floor to speeding up insurance claims in healthcare.</p>
+      </div>
+      <div class="stage"></div>
+    </section>
 
-        <div class="highlights">
-          <article class="highlight reveal">
-            <span class="mono when">Sept – Oct 2026</span>
-            <h3>Semi-Finalist, Cornell EMC² Corning Case Competition</h3>
-            <p>My team, <em>The Strategy Room</em>, was one of the top 13 teams picked for the Asia Semi-Finals of the 10th edition. The case: how could Mphasis, an Indian IT services firm with a strong AI engine but heavy reliance on banking and insurance, become a scaled AI player?</p>
-            <p>We proposed taking its AI into Manufacturing and Health &amp; Life Sciences, co-building with clients around real needs, and designed AI agents for both, from predictive maintenance on the factory floor to faster insurance claims in healthcare.</p>
-          </article>
+    <section id="ural" data-scene="globe">
+      <div class="panel">
+        <h2>India delegate in Yekaterinburg</h2>
+        <p class="lede">Ural Federal University summer program, July 2026, Economics and Management track.</p>
+        <p>Two weeks of ESG, impact investing, green marketing and digital project management.</p>
+        <p>In HackAtom 2026 I worked with an international team to build the EcoShield Jizzakh SMR Portal, a sustainability and transparency platform for Uzbekistan's proposed Small Modular Reactor project.</p>
+      </div>
+      <div class="stage"></div>
+    </section>
 
-          <article class="highlight reveal">
-            <span class="mono when">July 2026 · Yekaterinburg, Russia</span>
-            <h3>India Delegate, Ural Federal University Summer Program</h3>
-            <p>Two-week Economics &amp; Management track covering ESG, impact investing, green marketing and digital project management.</p>
-            <p>At <strong>HackAtom 2026</strong>, I worked with an international team to build the <em>EcoShield Jizzakh SMR Portal</em>, a sustainability and transparency platform for Uzbekistan's proposed Small Modular Reactor project.</p>
-          </article>
+    <section id="skills" data-scene="wave" class="wide">
+      <div class="panel">
+        <h2>Skills, in zero gravity</h2>
+        <div class="pick" id="pick" role="group" aria-label="Highlight a group of skills">
+          <button type="button" aria-pressed="true" data-g="">All</button>
+          <button type="button" aria-pressed="false" data-g="e">Expertise</button>
+          <button type="button" aria-pressed="false" data-g="t">Tools</button>
+          <button type="button" aria-pressed="false" data-g="s">Soft skills</button>
         </div>
+        <ul id="space">
+          <li data-g="e">Embedded Systems</li><li data-g="e">C / C++</li><li data-g="e">Digital Electronics</li><li data-g="e">PCB Design</li><li data-g="e">Wearable Electronics</li><li data-g="e">VLSI Fundamentals</li><li data-g="e">Circuit Analysis &amp; Simulation</li><li data-g="e">3D Design</li><li data-g="e">UI Design</li>
+          <li data-g="t">KiCad</li><li data-g="t">Autodesk Fusion</li><li data-g="t">Proteus 8 Professional</li><li data-g="t">DSCH / Microwind</li><li data-g="t">Arduino IDE</li><li data-g="t">VS Code</li><li data-g="t">Figma</li><li data-g="t">Canva</li><li data-g="t">Notion</li><li data-g="t">MS Office</li>
+          <li data-g="s">Teamwork</li><li data-g="s">Leadership</li><li data-g="s">Communication</li><li data-g="s">Problem Solving</li><li data-g="s">Adaptability</li><li data-g="s">Time Management</li>
+        </ul>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="section">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <span class="mono num">05</span>
-          <h2>Skills &amp; tools</h2>
-        </header>
-
-        <div class="skills">
-          <div class="skill-group reveal">
-            <h3 class="mono">Expertise</h3>
-            <ul class="chips"><li>Embedded Systems</li><li>C / C++</li><li>Digital Electronics</li><li>PCB Design</li><li>Wearable Electronics</li><li>VLSI Fundamentals</li><li>Circuit Analysis &amp; Simulation</li><li>3D Design</li><li>UI Design</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3 class="mono">Tools</h3>
-            <ul class="chips"><li>KiCad</li><li>Autodesk Fusion</li><li>Proteus 8</li><li>DSCH / Microwind</li><li>Arduino IDE</li><li>VS Code</li><li>Figma</li><li>Canva</li><li>Notion</li><li>MS Office</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3 class="mono">Soft skills</h3>
-            <ul class="chips"><li>Teamwork</li><li>Leadership</li><li>Communication</li><li>Problem Solving</li><li>Adaptability</li><li>Time Management</li></ul>
-          </div>
-        </div>
+    <section id="education" data-scene="grad">
+      <div class="panel">
+        <h2>Education</h2>
+        <ol class="jobs">
+          <li><time>2023 to 2027</time><h3>B.Tech, Electronics and Communication Engineering</h3><p class="at">Birla Vishvakarma Mahavidyalaya, Anand, Gujarat</p></li>
+          <li><time>2023</time><h3>Class 12, CBSE</h3><p class="at">Shiv Ashish World School, Ahmedabad, Gujarat</p></li>
+          <li><time>2026</time><h3>Smart Grid: Basics to Advanced Technologies</h3><p class="at">NPTEL certification</p></li>
+          <li><time>2025</time><h3>Electronic Systems Design: Hands on Circuits and PCB Design with CAD Software</h3><p class="at">NPTEL certification</p></li>
+        </ol>
       </div>
+      <div class="stage"></div>
     </section>
 
-    <!-- EDUCATION -->
-    <section id="education" class="section">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <span class="mono num">06</span>
-          <h2>Education &amp; certifications</h2>
-        </header>
-
-        <div class="edu-grid">
-          <div class="edu reveal">
-            <span class="mono when">2023 – 2027 · Pursuing</span>
-            <h3>B.Tech, Electronics &amp; Communication Engineering</h3>
-            <p class="org">Birla Vishvakarma Mahavidyalaya, Anand, Gujarat</p>
-          </div>
-          <div class="edu reveal">
-            <span class="mono when">2023</span>
-            <h3>Class 12, CBSE</h3>
-            <p class="org">Shiv Ashish World School, Ahmedabad, Gujarat</p>
-          </div>
-          <div class="edu reveal">
-            <span class="mono when">NPTEL · 2026</span>
-            <h3>Smart Grid: Basics to Advanced Technologies</h3>
-          </div>
-          <div class="edu reveal">
-            <span class="mono when">NPTEL · 2025</span>
-            <h3>Electronic Systems Design: Hands-on Circuits and PCB Design with CAD Software</h3>
-          </div>
-        </div>
+    <section id="contact" data-scene="signal">
+      <div class="panel">
+        <h2>Let's make contact</h2>
+        <p class="lede">Want to talk about hardware, wearables or a problem worth solving? Email reaches me fastest.</p>
+        <p class="row"><a class="btn" href="mailto:meghandhamecha101@gmail.com">Email me</a><a class="btn line" href="https://www.linkedin.com/in/meghandhamecha/" target="_blank" rel="noopener">LinkedIn</a></p>
+        <p>meghandhamecha101@gmail.com</p>
+        <footer>© <span id="year">2026</span> Meghan Dhamecha</footer>
       </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section contact">
-      <div class="wrap">
-        <div class="contact-card reveal">
-          <span class="mono num">07</span>
-          <h2>Let's build something.</h2>
-          <p>Open to internships and full-time roles in embedded systems, hardware and product. The quickest way to reach me is email.</p>
-          <div class="cta">
-            <a class="btn btn-primary" href="mailto:meghandhamecha101@gmail.com">Email me</a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/meghandhamecha/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          </div>
-          <p class="mono contact-email">meghandhamecha101@gmail.com</p>
-        </div>
-      </div>
+      <div class="stage"></div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-inner mono">
-      <span>© <span id="year">2026</span> Meghan Dhamecha</span>
-      <a href="#top">Back to top ↑</a>
-    </div>
-  </footer>
-
+  <script src="scene.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
